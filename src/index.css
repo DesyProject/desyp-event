@@ -1611,3 +1611,79 @@ summary.event-guide__title {
   outline: 2px solid var(--text-white);
   outline-offset: 2px;
 }
+
+/* ===== Awards (종료 후 당첨자 발표) ===== */
+.awards {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 16px 14px;
+  border: 1px solid var(--accent-blue-light);
+  border-radius: 12px;
+  background: rgba(5, 8, 20, 0.7);
+  box-shadow: 0 0 24px rgba(47, 155, 255, 0.35);
+  text-align: left;
+}
+.awards__title {
+  margin: 0;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.awards__prize {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #ffd84d;
+}
+.awards__prize span {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.awards__group ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.awards__group--many ul {
+  grid-template-columns: 1fr 1fr;
+}
+.awards__group li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.9rem;
+}
+.awards__group li.awards__me {
+  outline: 2px solid #ffd84d;
+  background: rgba(255, 216, 77, 0.15);
+}
+.awards__no {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #eef6ff;
+}
+.awards__id {
+  color: var(--text-white);
+  word-break: break-all;
+}
+.awards__note {
+  flex-basis: 100%;
+  color: var(--accent-blue-light);
+  font-size: 0.78rem;
+}
+.awards__dm {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(30, 123, 255, 0.15);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+}
