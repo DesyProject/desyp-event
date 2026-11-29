@@ -54,7 +54,7 @@ export default function WinTutorial() {
   return (
     <>
       <button type="button" className="tutorial-open" onClick={open}>
-        🎁 당첨되는 법 보기 (예시 화면)
+        당첨되는 법 보기 (예시 화면)
       </button>
       <dialog
         ref={dialogRef}
