@@ -1675,6 +1675,7 @@ summary.event-guide__title {
 }
 .awards__note {
   flex-basis: 100%;
+  font-weight: 700;
   color: var(--accent-blue-light);
   font-size: 0.78rem;
 }
@@ -1686,4 +1687,186 @@ summary.event-guide__title {
   font-size: 0.9rem;
   line-height: 1.6;
   text-align: center;
+}
+
+/* ===== Ceremony (시상식 인트로) ===== */
+.ceremony {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: radial-gradient(circle at 50% 35%, #1b2a6b 0%, #070b1f 70%);
+  color: var(--text-white);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ceremony::-webkit-scrollbar {
+  display: none;
+}
+/* 시상식 동안 뒤 페이지가 스크롤되지 않게 한다 */
+html:has(.ceremony[open]) {
+  overflow: hidden;
+}
+.ceremony__count:focus {
+  outline: none;
+}
+.ceremony::backdrop {
+  background: #070b1f;
+}
+.ceremony__confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.ceremony__skip {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  z-index: 2;
+  padding: 10px 14px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.ceremony__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 72px 20px calc(28px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.ceremony__count {
+  margin: 0;
+  color: var(--accent-blue-light);
+  font-size: 13px;
+  font-weight: 700;
+}
+.ceremony__drum {
+  margin: 0;
+  white-space: pre-line;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: #dfe8ff;
+}
+.ceremony__dudu {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #ffd84d;
+  animation: ceremony-shake 0.12s infinite alternate;
+}
+@keyframes ceremony-shake {
+  from {
+    transform: translate(-3px, 1px) rotate(-1deg);
+  }
+  to {
+    transform: translate(3px, -1px) rotate(1deg);
+  }
+}
+.ceremony__reveal {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  animation: ceremony-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes ceremony-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.ceremony__title {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.35;
+  color: #ffd84d;
+  text-shadow: 0 0 18px rgba(255, 216, 77, 0.6);
+}
+.ceremony__winners {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ceremony__winners--many {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.ceremony__winners li {
+  display: grid;
+  gap: 2px;
+  padding: 14px 10px;
+  border: 1px solid rgba(255, 216, 77, 0.5);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  animation: ceremony-pop 0.4s both;
+}
+.ceremony__winners--many li {
+  padding: 6px 4px;
+  border-radius: 10px;
+}
+.ceremony__winners--many .ceremony__no {
+  font-size: 0.85rem;
+}
+.ceremony__winners--many .ceremony__prize {
+  display: none; /* 제목에 금액이 있어 칸마다 반복하지 않는다 */
+}
+.ceremony__no {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #eef6ff;
+}
+.ceremony__name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  word-break: break-all;
+}
+.ceremony__winners--many .ceremony__name {
+  font-size: 0.8rem;
+}
+.ceremony__prize {
+  color: var(--accent-blue-light);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.ceremony__congrats {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.ceremony__next {
+  max-width: 320px;
+}
+.ceremony__next:disabled {
+  opacity: 0.4;
+}
+.ceremony__skip:focus-visible,
+.ceremony__next:focus-visible {
+  outline: 2px solid var(--text-white);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ceremony__dudu,
+  .ceremony__reveal,
+  .ceremony__winners li {
+    animation: none;
+  }
 }
