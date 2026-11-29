@@ -2,6 +2,9 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { submitEntry } from '../api/mainEvent'
 import { useCountdown } from '../hooks/useCountdown'
 import type { EventState } from '../hooks/useEventPhase'
+import { CEREMONY } from '../data/winners'
+import Awards from './Awards'
+import Ceremony from './Ceremony'
 import Countdown from './Countdown'
 import ResultModal from './ResultModal'
 import WinTutorial from './WinTutorial'
@@ -150,7 +153,12 @@ export default function MainEventCard({ event }: { event: EventState }) {
     }, POPUP_MS)
   }
 
-  const myWins = winningNumbers === null ? [] : receipts.filter((n) => winningNumbers.includes(n))
+  // 운영진이 당첨자를 확정해 넣었으면 그 번호로, 아니면 서버 당첨 번호로 내 당첨을 찾는다
+  const announced =
+    CEREMONY.length > 0
+      ? CEREMONY.flatMap((stage) => stage.winners.flatMap((w) => (w.receipt === undefined ? [] : [w.receipt])))
+      : winningNumbers
+  const myWins = announced === null ? [] : receipts.filter((n) => announced.includes(n))
 
   return (
     <div className="entry-card" id="entry-card">
@@ -165,19 +173,26 @@ export default function MainEventCard({ event }: { event: EventState }) {
           <p className="entry-card__status-title">응모가 마감되었습니다</p>
           <p className="entry-card__status-body">참여해 주셔서 감사합니다!</p>
 
-          <div className="event-random">
-            <span>당첨 번호</span>
-            {winningNumbers !== null ? (
-              <strong>{winningNumbers.map((n) => `#${n}`).join(' ')}</strong>
-            ) : (
-              <>
-                <span>곧 발표합니다.</span>
-                <button type="button" className="event-random__refresh" onClick={refresh}>
-                  당첨 번호 다시 확인
-                </button>
-              </>
-            )}
-          </div>
+          {CEREMONY.length > 0 ? (
+            <>
+              <Awards stages={CEREMONY} myReceipts={receipts} />
+              <Ceremony stages={CEREMONY} />
+            </>
+          ) : (
+            <div className="event-random">
+              <span>당첨 번호</span>
+              {winningNumbers !== null ? (
+                <strong>{winningNumbers.map((n) => `#${n}`).join(' ')}</strong>
+              ) : (
+                <>
+                  <span>곧 발표합니다.</span>
+                  <button type="button" className="event-random__refresh" onClick={refresh}>
+                    당첨 번호 다시 확인
+                  </button>
+                </>
+              )}
+            </div>
+          )}
 
           {receipts.length > 0 && (
             <div className="event-receipts">
