@@ -2144,3 +2144,99 @@ html:has(.ceremony[open]) {
     animation: none;
   }
 }
+
+/* ===== SpecialWin (응모 중 특별 번호 축하) ===== */
+.special-win {
+  width: min(calc(100% - 32px), 380px);
+  max-width: none;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-white);
+  overflow: visible;
+}
+.special-win::backdrop {
+  background: radial-gradient(circle at 50% 40%, rgba(40, 30, 0, 0.75), rgba(2, 4, 12, 0.92));
+}
+.special-win__confetti {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+.special-win__card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 20px 20px;
+  border: 2px solid transparent;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(255, 196, 61, 0.25), transparent 70%) padding-box,
+    linear-gradient(160deg, #1e2c6e, #0a0f2e) padding-box,
+    linear-gradient(135deg, #fff1a8, #ffb21c 40%, #2f9bff) border-box;
+  box-shadow: 0 0 40px rgba(255, 196, 61, 0.45);
+  text-align: center;
+  animation: ceremony-pop 0.5s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+.special-win__icon {
+  font-size: 76px;
+  line-height: 1;
+  filter: drop-shadow(0 0 18px rgba(255, 216, 77, 0.8));
+  animation: ceremony-beat 0.35s ease-in-out 4 alternate;
+}
+.special-win__no {
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(47, 155, 255, 0.2);
+  color: #bfe0ff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.special-win__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.2;
+  background: linear-gradient(180deg, #fff6c9 0%, #ffd84d 45%, #ff9f1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.special-win__body {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.special-win__note {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.special-win__ok {
+  width: 100%;
+  margin-top: 6px;
+  padding: 15px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd84d, #ffab1f);
+  color: #1a1206;
+  font-size: 16px;
+  font-weight: 900;
+}
+.special-win__ok:focus-visible {
+  outline: 2px solid var(--text-white);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .special-win__card,
+  .special-win__icon {
+    animation: none;
+  }
+}
