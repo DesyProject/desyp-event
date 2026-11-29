@@ -20,4 +20,54 @@ export interface Stage {
   winners: Winner[]
 }
 
-export const CEREMONY: Stage[] = []
+export const CEREMONY: Stage[] = [
+  {
+    icon: '🥇',
+    drum: '가장 먼저 버튼을 누른 분은…',
+    title: '선착순 1등',
+    winners: [{ receipt: 1, name: '@ca***k', prize: '5만원' }],
+  },
+  {
+    icon: '🎂',
+    drum: '1129는 저희 대시프 이벤트 날입니다!\n1129번째로 응모하신 분은…',
+    title: '1129번째 응모자',
+    winners: [{ receipt: 1129, name: '@st***2', prize: '3만원' }],
+  },
+  {
+    icon: '🔥',
+    drum: '끈기로 가장 마지막까지 눌러 주신 분은…',
+    title: '끈기상 · 마지막 응모',
+    winners: [{ receipt: 10926, name: '@st***2', prize: '5만원' }],
+  },
+  {
+    icon: '👑',
+    drum: '사전등록 추천왕은…',
+    title: '추천왕',
+    winners: [
+      { name: 'ar***@naver.com', prize: '1위 · 3만원' },
+      { name: 'll***@naver.com', prize: '2위 · 1만원' },
+    ],
+  },
+  {
+    icon: '🍀',
+    drum: '마지막으로 랜덤 번호 15명은…',
+    title: '행운의 랜덤 15명 · 각 1만원',
+    winners: [
+      { receipt: 127, name: '@th***n', prize: '1만원' },
+      { receipt: 546, name: '@ca***k', prize: '1만원' },
+      { receipt: 617, name: '@ye***e', prize: '1만원' },
+      { receipt: 1669, name: '@se***k', prize: '1만원' },
+      { receipt: 2166, name: '@si***1', prize: '1만원' },
+      { receipt: 3424, name: '@ta***8', prize: '1만원' },
+      { receipt: 3765, name: '@__***n', prize: '1만원' },
+      { receipt: 4504, name: '@ke***0', prize: '1만원' },
+      { receipt: 5194, name: '@ho***_', prize: '1만원' },
+      { receipt: 6627, name: '@lo***d', prize: '1만원' },
+      { receipt: 6946, name: '@wi***y', prize: '1만원' },
+      { receipt: 7242, name: '@ka***a', prize: '1만원' },
+      { receipt: 8014, name: '@jw***2', prize: '1만원' },
+      { receipt: 8671, name: '@al***4', prize: '1만원' },
+      { receipt: 9051, name: '@fo***6', prize: '1만원' },
+    ],
+  },
+]
