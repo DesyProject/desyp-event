@@ -11,6 +11,8 @@ export interface Winner {
 }
 
 export interface Stage {
+  /** 공개될 때 크게 보여 줄 이모지. 없으면 🏆 */
+  icon?: string
   /** 북소리 동안 보여 줄 앞 문장 */
   drum: string
   /** 펑! 과 함께 나오는 제목 */
