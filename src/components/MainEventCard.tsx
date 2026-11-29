@@ -7,6 +7,8 @@ import Awards from './Awards'
 import Ceremony from './Ceremony'
 import Countdown from './Countdown'
 import ResultModal from './ResultModal'
+import { specialFor, type Special } from '../lib/special'
+import SpecialWin from './SpecialWin'
 import WinTutorial from './WinTutorial'
 
 /** 접수 번호 팝업이 버튼을 가리는 시간 = 연속 응모 간격 */
@@ -110,6 +112,7 @@ export default function MainEventCard({ event }: { event: EventState }) {
   const [popupNumber, setPopupNumber] = useState<number | null>(null)
   const [popupOn, setPopupOn] = useState(false)
   const [modalMessage, setModalMessage] = useState<string | null>(null)
+  const [specialWin, setSpecialWin] = useState<{ number: number; special: Special } | null>(null)
   // 상태 업데이트보다 빠른 연속 클릭·키보드 반복 입력을 막는다
   const lockRef = useRef(false)
 
@@ -147,6 +150,8 @@ export default function MainEventCard({ event }: { event: EventState }) {
     })
     setPopupNumber(result.receiptNumber)
     setPopupOn(true)
+    const receiptNumber = result.receiptNumber
+    void specialFor(receiptNumber).then((special) => special && setSpecialWin({ number: receiptNumber, special }))
     window.setTimeout(() => {
       setPopupOn(false)
       lockRef.current = false
@@ -335,6 +340,10 @@ export default function MainEventCard({ event }: { event: EventState }) {
       )}
 
       <p className="entry-card__caption">TOGETHER FOR A BRIGHTER TOMORROW</p>
+
+      {specialWin && (
+        <SpecialWin number={specialWin.number} special={specialWin.special} onClose={() => setSpecialWin(null)} />
+      )}
 
       <ResultModal
         open={modalMessage !== null}
