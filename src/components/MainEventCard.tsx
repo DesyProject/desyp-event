@@ -90,7 +90,7 @@ function ReceiptList({ receipts }: { receipts: number[] }) {
 }
 
 export default function MainEventCard({ event }: { event: EventState }) {
-  const { phase, clockOffset, winningNumbers, refresh } = event
+  const { phase, clockOffset, refresh } = event
   const startCountdown = useCountdown(event.startAt, clockOffset)
   const endCountdown = useCountdown(event.endAt, clockOffset)
   const instagramFieldId = useId()
@@ -158,12 +158,9 @@ export default function MainEventCard({ event }: { event: EventState }) {
     }, POPUP_MS)
   }
 
-  // 운영진이 당첨자를 확정해 넣었으면 그 번호로, 아니면 서버 당첨 번호로 내 당첨을 찾는다
-  const announced =
-    CEREMONY.length > 0
-      ? CEREMONY.flatMap((stage) => stage.winners.flatMap((w) => (w.receipt === undefined ? [] : [w.receipt])))
-      : winningNumbers
-  const myWins = announced === null ? [] : receipts.filter((n) => announced.includes(n))
+  // 당첨은 운영진이 집계해 CEREMONY에 넣은 뒤에만 보여 준다. 서버의 당첨 번호는 화면에 쓰지 않는다
+  const announced = CEREMONY.flatMap((stage) => stage.winners.flatMap((w) => (w.receipt === undefined ? [] : [w.receipt])))
+  const myWins = receipts.filter((n) => announced.includes(n))
 
   return (
     <div className="entry-card" id="entry-card">
@@ -184,18 +181,22 @@ export default function MainEventCard({ event }: { event: EventState }) {
               <Ceremony stages={CEREMONY} />
             </>
           ) : (
-            <div className="event-random">
-              <span>당첨 번호</span>
-              {winningNumbers !== null ? (
-                <strong>{winningNumbers.map((n) => `#${n}`).join(' ')}</strong>
-              ) : (
-                <>
-                  <span>곧 발표합니다.</span>
-                  <button type="button" className="event-random__refresh" onClick={refresh}>
-                    당첨 번호 다시 확인
-                  </button>
-                </>
-              )}
+            <div className="event-closing">
+              <p className="event-closing__title">지금 집계 중이에요</p>
+              <p>
+                <b>오후 3시</b>에 이 페이지에서 당첨자를 발표합니다.
+              </p>
+              <p>
+                당첨되신 분께는 입력한 Instagram 아이디로 DM을 드려요.
+                <br />
+                DM <b>메시지 요청함</b>도 꼭 확인해 주세요!
+              </p>
+              <p className="event-closing__thanks">
+                10분 동안 함께 달려 주셔서 진심으로 감사합니다.
+                <br />
+                여러분의 클릭 하나하나가 저희 프로젝트의 가장 큰 데이터예요.
+                <br />— De_sy_P 팀 드림
+              </p>
             </div>
           )}
 
@@ -211,8 +212,7 @@ export default function MainEventCard({ event }: { event: EventState }) {
           )}
 
           <p className="entry-card__kakao-note event-closed-note">
-            당첨자에게는 입력한 Instagram 아이디로 DM을 드립니다. 추천왕은 네이버 이메일로 연락드려요. 접수 번호는
-            이 브라우저에만 저장돼요.
+            추천왕은 네이버 이메일로 연락드려요. 접수 번호는 이 브라우저에만 저장돼요.
           </p>
         </div>
       ) : (
@@ -329,7 +329,7 @@ export default function MainEventCard({ event }: { event: EventState }) {
                 </ol>
                 <p className="event-guide__title">당첨 방식</p>
                 <ul>
-                  <li>당첨 번호 18개: 5만원 2명·3만원 1명·1만원 15명. 첫 번째 응모자(접수 번호 1번)는 5만원, 나머지 17명의 당첨 방식은 당일 공개. 종료 직후 발표. 같은 아이디로 여러 번 당첨 가능</li>
+                  <li>당첨 번호 18개: 5만원 2명·3만원 1명·1만원 15명. 첫 번째 응모자(접수 번호 1번)는 5만원, 나머지 17명의 당첨 방식은 당일 공개. 오후 3시 발표. 같은 아이디로 여러 번 당첨 가능</li>
                   <li>추천왕: 사전등록 추천 점수 1위 3만원, 2위 1만원</li>
                 </ul>
                 <p className="event-guide__note">만 14세 이상이라면 사전등록하지 않았어도 응모할 수 있어요.</p>

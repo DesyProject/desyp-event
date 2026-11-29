@@ -20,8 +20,8 @@ const STEPS = [
   },
   {
     img: 'step4-result',
-    title: '2시 10분, 당첨 번호 발표',
-    body: '끝나자마자 당첨 번호 18개가 떠요. 내 번호가 있으면 "당첨된 내 접수 번호"로 알려 드려요.',
+    title: '오후 3시, 당첨자 발표',
+    body: '집계를 마치고 오후 3시에 이 페이지에서 발표해요. 내 번호가 당첨이면 강조해서 보여 드리고, Instagram DM으로도 연락드려요.',
   },
 ] as const
 
@@ -54,7 +54,7 @@ export default function WinTutorial() {
   return (
     <>
       <button type="button" className="tutorial-open" onClick={open}>
-        🎁 당첨되는 법 보기 (예시 화면)
+        당첨되는 법 보기 (예시 화면)
       </button>
       <dialog
         ref={dialogRef}
