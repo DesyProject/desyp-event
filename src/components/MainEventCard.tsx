@@ -18,6 +18,7 @@ const INSTAGRAM_KEY = 'desyp_instagram'
 const AGE_KEY = 'desyp_entry_age'
 const CONSENT_KEY = 'desyp_entry_consent'
 /** 내 접수 번호는 서버에서 조회하지 않고 이 브라우저가 받은 번호만 보여 준다. 인앱 브라우저를 닫았다가 발표를 확인할 수 있게 localStorage에 둔다 */
+/** 리허설 번호가 실제 이벤트에 섞이지 않도록 시작 시각별로 따로 둔다 */
 const RECEIPTS_KEY = 'desyp_receipts'
 const INSTAGRAM_PATTERN = /^[a-z0-9._]{1,30}$/
 const RETENTION_DAYS = import.meta.env.VITE_RETENTION_DAYS
@@ -96,8 +97,11 @@ export default function MainEventCard({ event }: { event: EventState }) {
   const [ageConfirmed, setAgeConfirmed] = useStoredState(AGE_KEY, false)
   const [agreeInstagram, setAgreeInstagram] = useStoredState(CONSENT_KEY, false)
   const [showConsent, setShowConsent] = useState(false)
-  /** 받은 순서대로 쌓인 내 접수 번호 */
-  const [receipts, setReceipts] = useState<number[]>(() => load(RECEIPTS_KEY, [], true))
+  /** 받은 순서대로 쌓인 내 접수 번호. 서버 상태가 오면 startAt이 바뀔 수 있어 그때 해당 이벤트 것으로 다시 읽는다 */
+  const receiptsKey = `${RECEIPTS_KEY}:${Date.parse(event.startAt)}`
+  const [stored, setStored] = useState(() => ({ key: receiptsKey, list: load<number[]>(receiptsKey, [], true) }))
+  if (stored.key !== receiptsKey) setStored({ key: receiptsKey, list: load<number[]>(receiptsKey, [], true) })
+  const receipts = stored.key === receiptsKey ? stored.list : []
   const [armed, setArmed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [popupNumber, setPopupNumber] = useState<number | null>(null)
@@ -133,10 +137,10 @@ export default function MainEventCard({ event }: { event: EventState }) {
     }
 
     // 입력값은 그대로 두고 받은 번호만 쌓는다
-    setReceipts((prev) => {
-      const next = [...prev, result.receiptNumber]
-      save(RECEIPTS_KEY, next, true)
-      return next
+    setStored((prev) => {
+      const list = [...prev.list, result.receiptNumber]
+      save(prev.key, list, true)
+      return { key: prev.key, list }
     })
     setPopupNumber(result.receiptNumber)
     setPopupOn(true)
