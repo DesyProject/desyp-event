@@ -2240,3 +2240,34 @@ html:has(.ceremony[open]) {
     animation: none;
   }
 }
+
+/* ===== 종료 후 집계 안내 ===== */
+.event-closing {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 20px 16px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: rgba(5, 8, 20, 0.6);
+  color: #e6eeff;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.event-closing p {
+  margin: 0;
+}
+.event-closing b {
+  color: #ffd84d;
+}
+.event-closing__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #fff;
+}
+.event-closing__thanks {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-dim);
+  font-size: 0.88rem;
+}
