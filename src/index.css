@@ -2271,3 +2271,41 @@ html:has(.ceremony[open]) {
   color: var(--text-dim);
   font-size: 0.88rem;
 }
+
+/* 시상식 첫 화면: 전체 집계 */
+.ceremony__stats {
+  display: grid;
+  gap: 18px;
+  margin: 8px 0;
+}
+.ceremony__stats p {
+  display: grid;
+  margin: 0;
+  justify-items: center;
+}
+.ceremony__stats span {
+  color: #dfe8ff;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.ceremony__big {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 4rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff6c9 0%, #ffd84d 45%, #ff9f1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(255, 180, 40, 0.55));
+}
+.awards__summary {
+  margin: -8px 0 0;
+  text-align: center;
+  color: #dfe8ff;
+  font-size: 0.9rem;
+}
+.awards__summary b {
+  color: #ffd84d;
+}

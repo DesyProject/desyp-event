@@ -20,6 +20,9 @@ export interface Stage {
   winners: Winner[]
 }
 
+/** 시상식 첫 화면에 보여 줄 전체 집계. 이벤트 후 운영진이 채운다 */
+export const SUMMARY: { clicks: number; people: number } | null = { clicks: 10926, people: 48 }
+
 export const CEREMONY: Stage[] = [
   {
     icon: '🥇',

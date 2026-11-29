@@ -1,4 +1,4 @@
-import type { Stage } from '../data/winners'
+import { SUMMARY, type Stage } from '../data/winners'
 
 /** 시상식 뒤 남는 전체 결과. 이름은 이미 가린 값만 받는다 */
 export default function Awards({ stages, myReceipts }: { stages: Stage[]; myReceipts: number[] }) {
@@ -6,6 +6,11 @@ export default function Awards({ stages, myReceipts }: { stages: Stage[]; myRece
     <div className="awards">
       <p className="awards__kicker">DE_SY_P AWARDS</p>
       <p className="awards__title">당첨자 발표</p>
+      {SUMMARY && (
+        <p className="awards__summary">
+          총 <b>{SUMMARY.clicks.toLocaleString('ko-KR')}</b>번의 클릭 · <b>{SUMMARY.people}</b>명 참여
+        </p>
+      )}
       {stages.map((stage) => {
         const many = stage.winners.length > 3
         return (

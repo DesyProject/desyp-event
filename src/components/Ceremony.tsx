@@ -1,9 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Stage } from '../data/winners'
+import { SUMMARY } from '../data/winners'
 import { REDUCED, burst } from '../lib/confetti'
 
 const SEEN_KEY = 'desyp_ceremony_seen'
 const DRUM_MS = 1800
+const COUNT_MS = 1600
+
+/** 0부터 목표 숫자까지 올라가는 숫자 */
+function CountUp({ to }: { to: number }) {
+  const [value, setValue] = useState(REDUCED ? to : 0)
+  useEffect(() => {
+    if (REDUCED) return
+    const start = performance.now()
+    let id = 0
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / COUNT_MS)
+      setValue(Math.round(to * (1 - (1 - t) ** 3)))
+      if (t < 1) id = requestAnimationFrame(tick)
+    }
+    id = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(id)
+  }, [to])
+  return <>{value.toLocaleString('ko-KR')}</>
+}
 function seen(): boolean {
   try {
     return localStorage.getItem(SEEN_KEY) === '1'
@@ -16,8 +36,10 @@ function seen(): boolean {
 export default function Ceremony({ stages }: { stages: Stage[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [index, setIndex] = useState(0)
-  const [drumming, setDrumming] = useState(true)
+  // SUMMARY가 있으면 -1(집계 인사)부터 시작한다
+  const first = SUMMARY ? -1 : 0
+  const [index, setIndex] = useState(first)
+  const [drumming, setDrumming] = useState(first === 0)
   const [running, setRunning] = useState(() => !seen())
 
   /** showModal은 첫 버튼(건너뛰기)에 포커스 테두리를 그린다. 제목 줄로 옮긴다 */
@@ -28,8 +50,8 @@ export default function Ceremony({ stages }: { stages: Stage[] }) {
     dialog.querySelector<HTMLElement>('.ceremony__kicker')?.focus()
   }
   const start = () => {
-    setIndex(0)
-    setDrumming(true)
+    setIndex(first)
+    setDrumming(first === 0)
     setRunning(true)
     show()
   }
@@ -48,7 +70,8 @@ export default function Ceremony({ stages }: { stages: Stage[] }) {
         setDrumming(false)
         if (canvasRef.current) burst(canvasRef.current)
       },
-      REDUCED ? 300 : DRUM_MS,
+      // 집계 인사는 숫자가 다 올라간 뒤 폭죽만 터뜨린다
+      REDUCED ? 300 : index < 0 ? COUNT_MS : DRUM_MS,
     )
     return () => window.clearTimeout(id)
   }, [index, running])
@@ -85,7 +108,7 @@ export default function Ceremony({ stages }: { stages: Stage[] }) {
         <canvas ref={canvasRef} className="ceremony__confetti" aria-hidden="true" />
 
         <header className="ceremony__top">
-          <ol className="ceremony__dots" aria-label={`${stages.length}단계 중 ${index + 1}단계`}>
+          <ol className="ceremony__dots" aria-label={`${stages.length}단계 중 ${Math.max(index, 0) + 1}단계`}>
             {stages.map((s, i) => (
               <li key={s.title} className={i === index ? 'is-now' : i < index ? 'is-done' : undefined} />
             ))}
@@ -94,6 +117,30 @@ export default function Ceremony({ stages }: { stages: Stage[] }) {
             건너뛰기
           </button>
         </header>
+
+        {index < 0 && SUMMARY && (
+          <div className="ceremony__stage" key="summary">
+            <p className="ceremony__kicker" tabIndex={-1}>
+              DE_SY_P AWARDS
+            </p>
+            <p className="ceremony__drum">오늘 오후 2시부터 딱 10분 동안</p>
+            <div className="ceremony__stats">
+              <p>
+                <strong className="ceremony__big">
+                  <CountUp to={SUMMARY.clicks} />
+                </strong>
+                <span>번의 클릭</span>
+              </p>
+              <p>
+                <strong className="ceremony__big">
+                  <CountUp to={SUMMARY.people} />
+                </strong>
+                <span>명이 함께해 주셨어요</span>
+              </p>
+            </div>
+            <p className="ceremony__congrats">정말 감사합니다!</p>
+          </div>
+        )}
 
         {stage && (
           <div className={`ceremony__stage${many ? ' ceremony__stage--many' : ''}`} key={index}>
@@ -130,8 +177,8 @@ export default function Ceremony({ stages }: { stages: Stage[] }) {
         )}
 
         <footer className="ceremony__bottom">
-          <button type="button" className="ceremony__next" onClick={next} disabled={drumming}>
-            {drumming ? '두근두근…' : last ? '전체 결과 보기' : '다음 수상자 ▶'}
+          <button type="button" className="ceremony__next" onClick={next} disabled={drumming && index >= 0}>
+            {index < 0 ? '시상 시작 ▶' : drumming ? '두근두근…' : last ? '전체 결과 보기' : '다음 수상자 ▶'}
           </button>
         </footer>
       </dialog>
